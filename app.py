@@ -13,6 +13,35 @@ st.set_page_config(
     page_icon="📚",
     layout="wide"
 )
+# APPLICATION PASSWORD PROTECTION
+
+def check_password():
+
+    if "authenticated" not in st.session_state:
+        st.session_state.authenticated = False
+
+    if st.session_state.authenticated:
+        return True
+
+    st.title("🔐 Multi-Document RAG Assistant")
+
+    password = st.text_input(
+        "Enter application password",
+        type="password"
+    )
+
+    if st.button("Login"):
+        if password == st.secrets["APP_PASSWORD"]:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("Incorrect password.")
+
+    return False
+
+
+if not check_password():
+    st.stop()
 
 
 # SHARED EMBEDDING MODEL
